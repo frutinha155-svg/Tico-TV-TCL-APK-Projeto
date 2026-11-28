@@ -25,10 +25,25 @@ jobs:
           gradle-version: '8.7'
 
       - name: Compilar APK
-        run: gradle assembleDebug --no-daemon
-
-      - name: Renomear APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk Tico-TV-TCL.apk
+        run: |
+          FOUND=$(find . -maxdepth 4 -name "settings.gradle" | head -n 1)
+          if [ -z "$FOUND" ]; then
+            ZIP=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+            if [ -n "$ZIP" ]; then
+              unzip -o "$ZIP" -d projeto_zip
+              FOUND=$(find projeto_zip -maxdepth 4 -name "settings.gradle" | head -n 1)
+            fi
+          fi
+          if [ -z "$FOUND" ]; then
+            echo "ERRO: settings.gradle nao encontrado no repositorio!"
+            find . -maxdepth 3
+            exit 1
+          fi
+          DIR=$(dirname "$FOUND")
+          echo "Compilando projeto em: $DIR"
+          cd "$DIR"
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/Tico-TV-TCL.apk"
 
       - name: Disponibilizar APK para download
         uses: actions/upload-artifact@v4
