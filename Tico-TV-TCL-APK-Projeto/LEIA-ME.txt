@@ -1,0 +1,18 @@
+TICO, A BATATA & O REI DAS TEMPESTADES - PROJETO APK ANDROID TV (TCL)
+======================================================================
+
+COMO GERAR O ARQUIVO .APK GRATIS SEM INSTALAR ANDROID STUDIO (EM 2 MINUTOS):
+1. Crie um repositorio novo no seu GitHub (pode ser privado ou publico).
+2. Extraia este ZIP e envie TODOS os arquivos e pastas (incluindo a pasta .github) para o repositorio.
+3. No GitHub, clique na aba "Actions" no topo.
+4. O workflow "Gerar APK Tico TV TCL" vai rodar sozinho (ou clique em "Run workflow").
+5. Quando ficar verde (~1 a 2 minutos), clique nele e baixe "Tico-TV-TCL-APK" em "Artifacts".
+6. Extraia o arquivo Tico-TV-TCL.apk de dentro!
+
+COMO INSTALAR O APK NA TV ANDROID TCL:
+- Opcao A (Pen drive): copie o Tico-TV-TCL.apk para um pen drive, espete na TV TCL e abra com o app "Send Files to TV" ou "FX File Explorer" / "Gerenciador de Arquivos".
+- Opcao B (Pelo celular): use o app "Send Files to TV" no celular e na TV TCL para enviar o APK e instalar.
+- Opcao C (Pelo PC via Wi-Fi): coloque o Tico-TV-TCL.apk junto com o arquivo INSTALAR_NA_TV_TCL.bat e clique duas vezes nele.
+
+SE QUISER ATUALIZAR O JOGO NO FUTURO:
+Basta substituir o arquivo app/src/main/assets/index.html no GitHub que o Actions gera um APK novo automaticamente!
